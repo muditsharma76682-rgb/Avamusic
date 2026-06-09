@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="AvaMelody is the official site of Avanish Sharma, a singer, musician and performer from Iglas, Aligarh."/>
+<title>AvaMelody | Avanish Sharma — Singer, Musician & Performer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Nunito:wght@300;400;600;700&family=Josefin+Sans:wght@200;300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --orange:#FF6B1A;
+  --orange-light:#FF8C42;
+  --orange-dark:#D94F00;
+  --pink:#E8155A;
+  --pink-light:#FF4D8B;
+  --teal:#00B4A6;
+  --teal-light:#00D4C4;
+  --purple:#7B2FBE;
+  --purple-light:#A855F7;
+  --yellow:#FFD700;
+  --yellow-light:#FFE55C;
+  --bg:#FFFAF5;
+  --bg2:#FFF5EC;
+  --bg3:#FFF0F5;
+  --card:#FFFFFF;
+  --text:#1A0A00;
+  --text2:#4A2800;
+  --muted:#8B6A50;
+  --border:#FFD4B0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#fff0e8;}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--orange),var(--pink));border-radius:3px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  padding:16px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,250,245,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:2px solid transparent;
+  transition:all .35s;
+}
+nav.scrolled{
+  border-bottom-color:var(--border);
+  box-shadow:0 4px 30px rgba(255,107,26,.12);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.7rem;font-weight:900;
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-decoration:none;letter-spacing:.02em;
+}
+.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center;}
+.nav-links a{
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text2);text-decoration:none;font-weight:600;
+  transition:color .25s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;
+  background:linear-gradient(90deg,var(--orange),var(--pink));
+  transition:width .3s;border-radius:2px;
+}
+.nav-links a:hover{color:var(--orange);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  background:linear-gradient(135deg,var(--orange),var(--pink))!important;
+  color:#fff!important;
+  padding:9px 22px!important;border-radius:50px!important;
+  font-weight:700!important;letter-spacing:.15em!important;
+  box-shadow:0 4px 18px rgba(255,107,26,.35)!important;
+  transition:transform .2s,box-shadow .2s!important;
+}
+.nav-cta::after{display:none!important;}
+.nav-cta:hover{transform:translateY(-2px)!important;box-shadow:0 8px 28px rgba(255,107,26,.5)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;}
+.hamburger span{width:26px;height:2.5px;background:var(--orange);border-radius:2px;transition:.3s;}
+
+/* ── HERO ── */
+#home{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:120px 5% 80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 20%,rgba(255,107,26,.13) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 10% 80%,rgba(232,21,90,.1) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(0,180,166,.07) 0%,transparent 60%),
+    linear-gradient(160deg,#FFFAF5 0%,#FFF5EC 50%,#FFF0F5 100%);
+}
+/* Decorative blobs */
+.blob{
+  position:absolute;border-radius:50%;filter:blur(60px);
+  animation:blobFloat 8s ease-in-out infinite;pointer-events:none;
+}
+.blob1{width:400px;height:400px;background:rgba(255,107,26,.15);top:-100px;right:-100px;animation-delay:0s;}
+.blob2{width:300px;height:300px;background:rgba(232,21,90,.1);bottom:-80px;left:-80px;animation-delay:-3s;}
+.blob3{width:250px;height:250px;background:rgba(0,180,166,.1);top:30%;right:30%;animation-delay:-5s;}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(20px,-20px) scale(1.05);}66%{transform:translate(-15px,15px) scale(.97);}}
+
+.hero-content{position:relative;z-index:2;max-width:560px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,rgba(255,107,26,.12),rgba(232,21,90,.08));
+  border:1px solid rgba(255,107,26,.25);
+  border-radius:50px;padding:6px 16px;margin-bottom:1.5rem;
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--orange-dark);font-weight:700;
+  opacity:0;animation:fadeUp .8s .1s forwards;
+}
+.hero-badge::before{content:'♪';font-size:1rem;}
+h1.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,7vw,5.5rem);
+  font-weight:900;line-height:.95;
+  margin-bottom:1rem;
+  opacity:0;animation:fadeUp .8s .3s forwards;
+  color:var(--text);
+}
+h1.hero-name em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;
+}
+.hero-role{
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.3rem;font-weight:600;
+  opacity:0;animation:fadeUp .8s .5s forwards;
+}
+.hero-desc{
+  font-size:1.1rem;line-height:1.75;color:var(--text2);
+  max-width:460px;margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp .8s .7s forwards;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  color:#fff;padding:14px 32px;border-radius:50px;
+  font-family:'Josefin Sans',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:700;text-decoration:none;
+  box-shadow:0 6px 24px rgba(255,107,26,.4);
+  transition:transform .2s,box-shadow .3s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(255,107,26,.55);}
+.btn-outline{
+  border:2px solid var(--orange);color:var(--orange);
+  padding:13px 32px;border-radius:50px;
+  font-family:'Josefin Sans',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:700;text-decoration:none;background:transparent;
+  transition:all .3s;
+}
+.btn-outline:hover{background:var(--orange);color:#fff;box-shadow:0 6px 20px rgba(255,107,26,.35);}
+
+/* Hero image (right side) */
+.hero-img-wrap{
+  position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  width:clamp(260px,30vw,400px);
+  opacity:0;animation:fadeLeft .9s .4s forwards;
+  z-index:2;
+}
+.hero-img-wrap img{
+  width:100%;border-radius:24px;
+  box-shadow:0 24px 80px rgba(255,107,26,.25),0 0 0 3px rgba(255,107,26,.15);
+  object-fit:cover;
+}
+.hero-img-ring{
+  position:absolute;inset:-12px;border-radius:32px;
+  border:2px dashed rgba(255,107,26,.25);
+  animation:spin 20s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── HERO PHOTO BANNER (below header) ── */
+.hero-photo-banner{
+  width:100%;background:#fff;
+  padding:0;overflow:hidden;
+  position:relative;
+  margin-top:-60px;
+  border-top:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--orange),var(--pink),var(--teal),var(--purple)) 1;
+}
+.hero-photo-banner img{
+  width:100%;
+  max-height:520px;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  transition:transform .6s ease;
+}
+.hero-photo-banner:hover img{transform:scale(1.02);}
+.hero-photo-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(255,107,26,.85));
+  padding:3rem 5% 1.5rem;
+  display:flex;align-items:flex-end;justify-content:space-between;
+}
+.hero-photo-caption h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  color:#fff;font-weight:900;font-style:italic;
+  text-shadow:0 2px 20px rgba(0,0,0,.3);
+}
+.hero-photo-caption p{
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(255,255,255,.85);font-weight:600;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  padding:8px 16px;border-radius:50px;
+  border:1px solid rgba(255,255,255,.3);
+}
+
+/* ── SECTIONS ── */
+section{padding:100px 5%;}
+.section-label{
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--orange);font-weight:700;margin-bottom:.7rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,2.8rem);font-weight:700;
+  margin-bottom:.8rem;color:var(--text);
+}
+.title-accent{
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.divider{
+  width:60px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--orange),var(--pink));
+  margin-bottom:2rem;
+}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:start;max-width:1100px;margin:0 auto;}
+.about-text p{font-size:1.05rem;line-height:1.85;color:var(--text2);margin-bottom:1.1rem;}
+.about-text .sig{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1rem;color:var(--orange-dark);margin-top:1.5rem;
+}
+.about-card{
+  background:var(--card);
+  border-radius:20px;padding:2rem;
+  box-shadow:0 8px 40px rgba(255,107,26,.1);
+  border:1px solid var(--border);
+}
+.about-card h3{
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--orange);font-weight:700;margin-bottom:1.2rem;
+}
+.about-card ul{list-style:none;}
+.about-card ul li{
+  display:flex;align-items:flex-start;gap:.8rem;
+  padding:.65rem 0;border-bottom:1px solid #FFE8D0;
+  font-size:1rem;color:var(--text2);line-height:1.5;
+}
+.about-card ul li:last-child{border:none;}
+.about-card ul li::before{
+  content:'';width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:.3rem;
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+}
+
+/* ── JOURNEY ── */
+#journey{background:var(--bg3);position:relative;overflow:hidden;}
+#journey::before{
+  content:'𝄞';position:absolute;right:-1%;top:5%;
+  font-size:20rem;color:rgba(255,107,26,.05);pointer-events:none;
+  font-family:serif;line-height:1;
+}
+.journey-inner{max-width:820px;}
+.journey-text p{font-size:1.05rem;line-height:1.85;color:var(--text2);margin-bottom:1.1rem;}
+.journey-section{margin-top:2.5rem;}
+.journey-section h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:700;color:var(--text);
+  margin-bottom:1.2rem;
+  padding-left:1rem;
+  border-left:4px solid;
+  border-image:linear-gradient(var(--orange),var(--pink)) 1;
+}
+.achievement-list{list-style:none;}
+.achievement-list li{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:.75rem 0;border-bottom:1px solid #FFE0D0;
+  font-size:1.02rem;color:var(--text2);line-height:1.6;
+}
+.achievement-list li:last-child{border:none;}
+.achievement-list li::before{
+  content:'★';
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  flex-shrink:0;font-size:1rem;margin-top:.1rem;
+}
+.journey-quote{
+  margin-top:2.5rem;
+  background:linear-gradient(135deg,rgba(255,107,26,.08),rgba(232,21,90,.06));
+  border-left:4px solid var(--orange);
+  padding:1.5rem 1.8rem;border-radius:0 16px 16px 0;
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:1.2rem;color:var(--text);
+}
+.journey-quote span{
+  display:block;margin-top:.6rem;
+  font-style:normal;font-size:.88rem;
+  color:var(--orange);font-family:'Josefin Sans',sans-serif;letter-spacing:.12em;
+}
+
+/* ── GALLERY ── */
+#gallery{background:var(--bg2);}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;max-width:1200px;margin:0 auto;
+}
+.gallery-item{
+  position:relative;overflow:hidden;
+  border-radius:16px;cursor:pointer;
+  background:#FFE8D0;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+  transition:transform .3s,box-shadow .3s;
+}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+.gallery-item:nth-child(5){grid-column:span 2;}
+.gallery-item:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(255,107,26,.2);}
+.gallery-item img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  min-height:180px;transition:transform .5s;
+}
+.gallery-item:nth-child(1) img{min-height:360px;}
+.gallery-item:hover img{transform:scale(1.06);}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(255,107,26,.75));
+  opacity:0;transition:opacity .35s;
+  display:flex;align-items:flex-end;padding:1rem;
+}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-overlay-icon{color:#fff;font-size:1.6rem;}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9000;align-items:center;justify-content:center;}
+.lightbox.active{display:flex;}
+.lightbox img{max-width:90vw;max-height:90vh;border-radius:12px;}
+.lightbox-close{position:absolute;top:1.5rem;right:1.5rem;color:#fff;font-size:2rem;cursor:pointer;background:rgba(255,107,26,.7);border:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.lightbox-close:hover{background:var(--orange);}
+
+/* ── CONTACT ── */
+#contact{
+  background:linear-gradient(160deg,var(--bg) 0%,#FFF5EC 50%,var(--bg3) 100%);
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;
+  bottom:-200px;right:-200px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,26,.08),transparent 70%);
+}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;max-width:1000px;position:relative;z-index:1;}
+.contact-info-block{margin-bottom:1.8rem;}
+.contact-info-block h3{
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.63rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;margin-bottom:.4rem;
+}
+.contact-info-block a,.contact-info-block p{font-size:1.05rem;color:var(--text2);text-decoration:none;transition:color .3s;}
+.contact-info-block a:hover{color:var(--orange);}
+.social-row{display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap;}
+.social-btn{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--card);
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--orange);text-decoration:none;font-size:1.1rem;
+  transition:all .3s;
+  box-shadow:0 2px 10px rgba(255,107,26,.1);
+}
+.social-btn:hover{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border-color:transparent;transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,107,26,.4);}
+.contact-form{display:flex;flex-direction:column;gap:.9rem;}
+.form-group input,.form-group textarea{
+  width:100%;
+  background:#fff;
+  border:2px solid var(--border);
+  border-radius:12px;padding:13px 16px;
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:1rem;
+  outline:none;transition:border-color .3s,box-shadow .3s;
+}
+.form-group input:focus,.form-group textarea:focus{
+  border-color:var(--orange);
+  box-shadow:0 0 0 4px rgba(255,107,26,.12);
+}
+.form-group textarea{resize:vertical;min-height:130px;}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#BBA898;}
+.btn-send{
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  color:#fff;border:none;padding:14px 36px;border-radius:50px;
+  font-family:'Josefin Sans',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:700;cursor:pointer;
+  box-shadow:0 6px 24px rgba(255,107,26,.4);
+  transition:transform .2s,box-shadow .3s;align-self:flex-start;
+}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,107,26,.55);}
+.form-success{
+  display:none;text-align:center;padding:2rem;
+  color:var(--orange-dark);font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-style:italic;
+  background:rgba(255,107,26,.06);border-radius:16px;
+  border:2px solid rgba(255,107,26,.2);
+}
+
+/* ── REVIEWS ── */
+#reviews{
+  background:linear-gradient(160deg,var(--bg3) 0%,var(--bg2) 60%,var(--bg) 100%);
+  position:relative;overflow:hidden;
+}
+#reviews::before{
+  content:'♬';position:absolute;left:-1%;bottom:5%;
+  font-size:18rem;color:rgba(232,21,90,.04);pointer-events:none;
+  font-family:serif;line-height:1;
+}
+.reviews-header{text-align:center;margin-bottom:3rem;}
+.reviews-header .divider{margin:0 auto 2rem;}
+.reviews-summary{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  margin-bottom:2.5rem;
+}
+.reviews-summary .big-star{font-size:2.2rem;color:var(--yellow);filter:drop-shadow(0 2px 8px rgba(255,215,0,.5));}
+.reviews-summary .rating-text{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--text);
+}
+.reviews-summary .rating-sub{
+  font-family:'Josefin Sans',sans-serif;font-size:.65rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;
+}
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.6rem;
+  max-width:1200px;margin:0 auto;
+}
+.review-card{
+  background:var(--card);
+  border-radius:22px;
+  padding:2rem 1.8rem;
+  border:1.5px solid var(--border);
+  box-shadow:0 6px 32px rgba(255,107,26,.08);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  position:relative;overflow:hidden;
+}
+.review-card::before{
+  content:'"';
+  position:absolute;top:-10px;right:18px;
+  font-family:'Playfair Display',serif;
+  font-size:7rem;line-height:1;
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  opacity:.12;pointer-events:none;
+}
+.review-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 56px rgba(255,107,26,.16);
+  border-color:rgba(255,107,26,.35);
+}
+.review-card.featured{
+  grid-column:span 1;
+  background:linear-gradient(145deg,#fffaf5,#fff5ec);
+  border-color:rgba(255,107,26,.3);
+  box-shadow:0 10px 48px rgba(255,107,26,.14);
+}
+.review-stars{
+  display:flex;gap:3px;margin-bottom:1rem;
+}
+.review-stars span{
+  font-size:1.1rem;color:var(--yellow);
+  filter:drop-shadow(0 1px 4px rgba(255,215,0,.4));
+}
+.review-text{
+  font-size:1rem;line-height:1.8;color:var(--text2);
+  margin-bottom:1.4rem;font-style:italic;
+  position:relative;z-index:1;
+}
+.review-author{
+  display:flex;align-items:center;gap:.9rem;
+  border-top:1px solid #FFE8D0;
+  padding-top:1.1rem;
+}
+.review-avatar{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Josefin Sans',sans-serif;font-weight:700;
+  font-size:.95rem;color:#fff;
+  box-shadow:0 4px 14px rgba(255,107,26,.3);
+}
+.review-name{
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:700;color:var(--text);
+}
+.review-badge{
+  font-size:.65rem;letter-spacing:.08em;
+  color:var(--orange);font-family:'Nunito',sans-serif;
+}
+.reviews-cta{
+  text-align:center;margin-top:3rem;
+}
+.reviews-cta p{
+  color:var(--muted);font-size:.95rem;margin-bottom:.8rem;
+  font-family:'Josefin Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.65rem;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:linear-gradient(135deg,#1A0500,#2D0A00);
+  color:#FFD4B0;
+  padding:3rem 5%;
+  display:flex;flex-wrap:wrap;gap:1.5rem;
+  justify-content:space-between;align-items:center;
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--orange-light),var(--yellow));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-decoration:none;
+}
+.footer-sub{font-size:.88rem;color:#BBA898;margin-top:.3rem;}
+.footer-links{display:flex;gap:.8rem;flex-wrap:wrap;}
+.footer-links a{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,140,66,.25);
+  display:flex;align-items:center;justify-content:center;
+  color:#BBA898;text-decoration:none;font-size:.95rem;
+  transition:all .3s;
+}
+.footer-links a:hover{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border-color:transparent;}
+.footer-copy{
+  font-size:.78rem;color:#8B6A50;font-family:'Josefin Sans',sans-serif;
+  letter-spacing:.05em;text-align:center;width:100%;
+  border-top:1px solid rgba(255,140,66,.12);padding-top:1.5rem;margin-top:.5rem;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translate(35px,-50%);}to{opacity:1;transform:translate(0,-50%);}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+.reveal-delay-4{transition-delay:.4s;}
+
+/* ── NOTE PARTICLES ── */
+.note-particle{
+  position:fixed;pointer-events:none;z-index:0;
+  animation:floatNote 14s linear infinite;
+}
+@keyframes floatNote{
+  0%{transform:translateY(110vh) rotate(0);opacity:0;}
+  8%{opacity:1;}
+  92%{opacity:.4;}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}
+}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .nav-links{
+    position:fixed;top:0;right:-100%;width:72%;height:100vh;
+    background:rgba(255,250,245,.97);backdrop-filter:blur(20px);
+    flex-direction:column;justify-content:center;align-items:center;
+    gap:2.5rem;transition:right .4s;
+    border-left:2px solid var(--border);
+  }
+  .nav-links.open{right:0;}
+  .nav-links a{font-size:.9rem;}
+  .hamburger{display:flex;}
+  .hero-img-wrap{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-item:nth-child(1){grid-column:span 2;}
+  .gallery-item:nth-child(5){grid-column:span 1;}
+  .reviews-grid{grid-template-columns:1fr;}
+  h1.hero-name{font-size:3rem;}
+  .hero-photo-caption h2{font-size:1.6rem;}
+}
+@media(max-width:500px){
+  .gallery-grid{grid-template-columns:1fr;}
+  .gallery-item:nth-child(1),.gallery-item:nth-child(5){grid-column:span 1;}
+  .hero-btns{flex-direction:column;}
+  .hero-photo-caption{flex-direction:column;gap:.8rem;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">AvaMelody</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#journey">My Journey</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Iglas, Aligarh, India</div>
+    <h1 class="hero-name">Avanish<em>Sharma</em></h1>
+    <p class="hero-role">Singer • Musician • Performer</p>
+    <p class="hero-desc">Welcome to my world of melodies — where Sufi, Ghazals, Bhajans and Bollywood come alive. <strong>Music. Emotion. Soul. Art.</strong></p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-primary">About Me</a>
+      <a href="#journey" class="btn-outline">My Journey</a>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <div class="hero-img-ring"></div>
+    <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/0b89e982-d6a5-499e-bc44-89b8c7b4f414/img1.jpg" alt="Avanish Sharma"/>
+  </div>
+</section>
+
+<!-- ── HERO PHOTO BANNER (just below hero/header) ── -->
+<div class="hero-photo-banner">
+  <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/0b89e982-d6a5-499e-bc44-89b8c7b4f414/img1.jpg"
+       alt="Avanish Sharma — Singer, Musician & Performer"/>
+  <div class="hero-photo-caption">
+    <h2>Avanish Sharma</h2>
+    <p>Singer • Musician • Performer</p>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-label reveal">Get to know me</p>
+      <h2 class="section-title reveal reveal-delay-1">About <span class="title-accent">Me</span></h2>
+      <div class="divider reveal reveal-delay-2"></div>
+      <div class="about-text reveal reveal-delay-2">
+        <p>Music is not just my passion — it is my voice, my expression, and my way of connecting with the world.</p>
+        <p>I am <strong>Avanish Sharma</strong>, a singer, musician, and creative artist who finds inspiration in the beauty of diverse musical traditions. From the soulful depths of Sufi music and the poetic elegance of Ghazals to the spiritual energy of Bhajans and Kirtans, my journey is dedicated to creating music that touches hearts and leaves a lasting impression.</p>
+        <p>Every performance is an opportunity to tell a story, evoke emotions, and build meaningful connections through sound. I believe that great music transcends boundaries, bringing people together through shared feelings, memories, and experiences.</p>
+        <p>Through this platform, I share my musical creations, live performances, recordings, and artistic projects with listeners who appreciate authenticity, passion, and creativity.</p>
+        <p class="sig">Music. Emotion. Soul. Art.<br><br>— Avanish Sharma · Singer • Musician • Performer</p>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <div class="about-card">
+        <h3>What I bring to the stage</h3>
+        <ul>
+          <li>Sufi &amp; Ghazals — poetic, soulful expression</li>
+          <li>Bhajans &amp; Kirtans — spiritual, devotional energy</li>
+          <li>Classical Music — rich heritage and tradition</li>
+          <li>Bollywood — vibrant, popular, crowd-connecting</li>
+          <li>Live performances, recordings &amp; artistic projects</li>
+          <li>Authenticity, passion and creativity at the core</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── JOURNEY ── -->
+<section id="journey">
+  <div class="journey-inner">
+    <p class="section-label reveal">The story so far</p>
+    <h2 class="section-title reveal reveal-delay-1">My Musical <span class="title-accent">Journey</span></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <div class="journey-text reveal reveal-delay-2">
+      <p>Music has been an inseparable part of my life since childhood. What began as a simple love for singing gradually evolved into a lifelong passion and dedication. Over the years, I have explored various musical genres — including Bhajans, Classical Music, Sufi, Ghazals, and Bollywood songs — allowing me to connect with diverse audiences through the universal language of music.</p>
+      <p>My journey has given me the opportunity to perform on numerous stages across India, including prestigious platforms such as <strong>Kohinoor Manch</strong>. I have also been featured on television channels like <strong>DD National</strong> and <strong>Katyayani TV</strong>, which further strengthened my confidence and artistic growth.</p>
+    </div>
+    <div class="journey-section reveal reveal-delay-3">
+      <h3>Achievements</h3>
+      <ul class="achievement-list">
+        <li>Selected among the <strong>Top 100 Contestants of Sa Re Ga Ma Pa</strong></li>
+        <li>Awarded <strong>Best Singer in Aligarh (2020)</strong></li>
+        <li>Received the <strong>Best Keyboard Player Award (2017)</strong></li>
+        <li>Secured <strong>1st Position</strong> in a Classical Singing Competition at Vidyapeeth</li>
+        <li>Had the honour of performing at <strong>Rashtrapati Bhavan</strong> — one of the proudest moments of my career</li>
+        <li>Blessed to be connected with <strong>Bhakti Marga</strong>, where music became a path of devotion</li>
+      </ul>
+    </div>
+    <div class="journey-section reveal reveal-delay-4">
+      <h3>Challenges &amp; Growth</h3>
+      <div class="journey-text">
+        <p>Every artist faces obstacles, and my journey was no different. One of the biggest challenges was finding consistent support and reaching a wider audience. Despite these difficulties, my passion for music kept me moving forward. Each challenge became an opportunity to learn, improve, and grow stronger as a performer.</p>
+      </div>
+    </div>
+    <div class="journey-section reveal">
+      <h3>Future Vision</h3>
+      <div class="journey-text">
+        <p>My dream is to establish a meaningful identity in the music industry and inspire people through my voice. I aspire to continue learning, performing, and sharing music that touches hearts, spreads positivity, and creates lasting memories.</p>
+      </div>
+    </div>
+    <div class="journey-quote reveal reveal-delay-1">
+      "Music is my passion, my devotion, and my life's journey."
+      <span>— Avanish Sharma 🎵✨</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <p class="section-label reveal" style="text-align:center;">Moments in music</p>
+  <h2 class="section-title reveal reveal-delay-1" style="text-align:center;"><span class="title-accent">Gallery</span></h2>
+  <div class="divider reveal reveal-delay-2" style="margin:0 auto 2.5rem;"></div>
+  <div class="gallery-grid reveal reveal-delay-2">
+    <div class="gallery-item" onclick="openLightbox('https://ava-melodies-echo.lovable.app/__l5e/assets-v1/0b89e982-d6a5-499e-bc44-89b8c7b4f414/img1.jpg')">
+      <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/0b89e982-d6a5-499e-bc44-89b8c7b4f414/img1.jpg" alt="Avanish Sharma playing ukulele" loading="lazy"/>
+      <div class="gallery-overlay"><span class="gallery-overlay-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://ava-melodies-echo.lovable.app/__l5e/assets-v1/6790f339-19d4-4c14-8eef-eb614651d7f7/img2.jpg')">
+      <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/6790f339-19d4-4c14-8eef-eb614651d7f7/img2.jpg" alt="Avanish Sharma at harmonium" loading="lazy"/>
+      <div class="gallery-overlay"><span class="gallery-overlay-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://ava-melodies-echo.lovable.app/__l5e/assets-v1/6199b741-6d57-454e-a12c-12e28bc8dde4/img3.jpg')">
+      <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/6199b741-6d57-454e-a12c-12e28bc8dde4/img3.jpg" alt="Avanish performing under festive lights" loading="lazy"/>
+      <div class="gallery-overlay"><span class="gallery-overlay-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://ava-melodies-echo.lovable.app/__l5e/assets-v1/da3b512e-e25d-4ad9-b24f-75d469fcd4a4/img4.jpg')">
+      <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/da3b512e-e25d-4ad9-b24f-75d469fcd4a4/img4.jpg" alt="Avanish being honoured on stage" loading="lazy"/>
+      <div class="gallery-overlay"><span class="gallery-overlay-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://ava-melodies-echo.lovable.app/__l5e/assets-v1/4e70f3fb-f71e-42ef-8de7-205e94564a57/img5.jpg')">
+      <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/4e70f3fb-f71e-42ef-8de7-205e94564a57/img5.jpg" alt="Avanish singing with harmonium" loading="lazy"/>
+      <div class="gallery-overlay"><span class="gallery-overlay-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://ava-melodies-echo.lovable.app/__l5e/assets-v1/56d286ef-0857-43e0-97b7-00d48c37d70a/img6.jpg')">
+      <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/56d286ef-0857-43e0-97b7-00d48c37d70a/img6.jpg" alt="Avanish singing devotional music" loading="lazy"/>
+      <div class="gallery-overlay"><span class="gallery-overlay-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://ava-melodies-echo.lovable.app/__l5e/assets-v1/eac62241-9c31-4670-8858-b99a3a09719f/img7.jpg')">
+      <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/eac62241-9c31-4670-8858-b99a3a09719f/img7.jpg" alt="Avanish at home with harmonium" loading="lazy"/>
+      <div class="gallery-overlay"><span class="gallery-overlay-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://ava-melodies-echo.lovable.app/__l5e/assets-v1/7478ba90-903f-42ff-acfa-eccf1ea3b50d/img8.jpg')">
+      <img src="https://ava-melodies-echo.lovable.app/__l5e/assets-v1/7478ba90-903f-42ff-acfa-eccf1ea3b50d/img8.jpg" alt="Avanish performing a kirtan" loading="lazy"/>
+      <div class="gallery-overlay"><span class="gallery-overlay-icon">⊕</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="Gallery"/>
+</div>
+
+<!-- ── REVIEWS ── -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <p class="section-label">Listener Love</p>
+    <h2 class="section-title">What People <span class="title-accent">Say</span></h2>
+    <div class="divider"></div>
+    <div class="reviews-summary">
+      <span class="big-star">★</span>
+      <div>
+        <div class="rating-text">5.0</div>
+        <div class="rating-sub">Exceptional · 5 Reviews</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <!-- Review 1 -->
+    <div class="review-card featured reveal reveal-delay-1">
+      <div class="review-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="review-text">"Avanish ji's bhajans touch the soul. His voice carries devotion, emotion, and purity that instantly creates a spiritual atmosphere. Truly blessed with an extraordinary talent."</p>
+      <div class="review-author">
+        <div class="review-avatar">RS</div>
+        <div>
+          <div class="review-name">Rahul Sharma</div>
+          <div class="review-badge">♪ Verified Listener</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review 2 -->
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="review-text">"I attended one of Avanish's live performances and was mesmerized. His classical training is evident in every note, and his stage presence is remarkable. Highly recommended!"</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,var(--pink),var(--purple));">PV</div>
+        <div>
+          <div class="review-name">Priya Verma</div>
+          <div class="review-badge">♪ Live Attendee</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review 3 -->
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="review-text">"Whether it's a ghazal or a bhakti song, Avanish delivers every performance with perfection. His voice is soothing, powerful, and full of emotion. A true artist."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,var(--teal),var(--teal-light));">AS</div>
+        <div>
+          <div class="review-name">Amit Singh</div>
+          <div class="review-badge">♪ Verified Listener</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review 4 -->
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="review-text">"Listening to Avanish's bhajans has become a part of my daily routine. His singing brings peace and positivity. One of the finest emerging singers I have heard."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,var(--purple),var(--pink));">NG</div>
+        <div>
+          <div class="review-name">Neha Gupta</div>
+          <div class="review-badge">♪ Daily Listener</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review 5 -->
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="review-text">"Avanish has an incredible ability to connect with listeners through music. His ghazals are heartfelt, and his classical performances showcase exceptional skill and dedication."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,var(--orange-dark),var(--orange));">VJ</div>
+        <div>
+          <div class="review-name">Vikram Joshi</div>
+          <div class="review-badge">♪ Verified Listener</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-cta reveal">
+    <p>Touched by the music? Share your experience</p>
+    <a href="#contact" class="btn-primary" style="display:inline-block;margin-top:.5rem;">Send a Message</a>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <p class="section-label reveal">Let's create together</p>
+  <h2 class="section-title reveal reveal-delay-1">Contact <span class="title-accent">Me</span></h2>
+  <p class="reveal reveal-delay-2" style="color:var(--muted);margin-bottom:3rem;font-size:1.05rem;">Booking a performance or just want to say hello? Send a message and let's make some music.</p>
+  <div class="contact-grid">
+    <div class="reveal reveal-delay-2">
+      <div class="contact-info-block">
+        <h3>Email</h3>
+        <a href="mailto:avanishsharma2026@gmail.com">avanishsharma2026@gmail.com</a>
+      </div>
+      <div class="contact-info-block">
+        <h3>Phone / WhatsApp</h3>
+        <a href="https://wa.me/917983707668">+91 7983707668</a>
+      </div>
+      <div class="contact-info-block">
+        <h3>Location</h3>
+        <p>Iglas, Aligarh, India</p>
+      </div>
+      <div class="social-row">
+        <a class="social-btn" href="https://youtube.com/@bhaktisurbyavanish?si=oJrjetcfmSr_lsNL" target="_blank" rel="noopener" title="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.04 0 12 0 12s0 3.96.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.96 24 12 24 12s0-3.96-.5-5.81zM9.75 15.52V8.48L15.83 12l-6.08 3.52z"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.instagram.com/avanishkumar.sharma.9444?igsh=MTc0d2h6aG9xZWU2bA==" target="_blank" rel="noopener" title="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.facebook.com/share/1AqxUCGscw/" target="_blank" rel="noopener" title="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a class="social-btn" href="https://t.me/AvanishDas" target="_blank" rel="noopener" title="Telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a class="social-btn" href="https://wa.me/917983707668" target="_blank" rel="noopener" title="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <div class="contact-form" id="contactForm">
+        <div class="form-group"><input type="text" id="fname" placeholder="Your name" required/></div>
+        <div class="form-group"><input type="email" id="femail" placeholder="Your email" required/></div>
+        <div class="form-group"><textarea id="fmessage" placeholder="Message"></textarea></div>
+        <button class="btn-send" onclick="sendMessage()">Send Message</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        ♪ Thank you! Your message has been sent.<br>
+        <small style="font-size:.9rem;font-family:'Josefin Sans',sans-serif;color:var(--muted);letter-spacing:.1em;">I'll get back to you soon.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <a href="#home" class="footer-logo">AvaMelody</a>
+    <p class="footer-sub">Avanish Sharma — Singer • Musician • Performer</p>
+  </div>
+  <div class="footer-links">
+    <a href="https://youtube.com/@bhaktisurbyavanish?si=oJrjetcfmSr_lsNL" target="_blank" title="YouTube">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.04 0 12 0 12s0 3.96.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.96 24 12 24 12s0-3.96-.5-5.81zM9.75 15.52V8.48L15.83 12l-6.08 3.52z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/avanishkumar.sharma.9444?igsh=MTc0d2h6aG9xZWU2bA==" target="_blank" title="Instagram">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/share/1AqxUCGscw/" target="_blank" title="Facebook">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+    <a href="https://t.me/AvanishDas" target="_blank" title="Telegram">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
+  </div>
+  <div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;">
+    <a href="mailto:avanishsharma2026@gmail.com" style="color:#BBA898;font-size:.88rem;text-decoration:none;transition:color .3s;" onmouseover="this.style.color='var(--orange-light)'" onmouseout="this.style.color='#BBA898'">avanishsharma2026@gmail.com</a>
+    <a href="https://wa.me/917983707668" style="color:#BBA898;font-size:.88rem;text-decoration:none;transition:color .3s;" onmouseover="this.style.color='var(--orange-light)'" onmouseout="this.style.color='#BBA898'">+91 7983707668</a>
+  </div>
+  <p class="footer-copy">© 2026 AvaMelody. All rights reserved. · Made with ♪ in Iglas, Aligarh, India</p>
+</footer>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>60);
+});
+// HAMBURGER
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+});
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+// LIGHTBOX
+function openLightbox(src){
+  document.getElementById('lightbox-img').src=src;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+// CONTACT FORM
+function sendMessage(){
+  const n=document.getElementById('fname').value.trim();
+  const em=document.getElementById('femail').value.trim();
+  const m=document.getElementById('fmessage').value.trim();
+  if(!n||!em||!m){alert('Please fill in all fields.');return;}
+  const sub=encodeURIComponent('Message from '+n+' via AvaMelody');
+  const bod=encodeURIComponent('Name: '+n+'\nEmail: '+em+'\n\nMessage:\n'+m);
+  window.location.href='mailto:avanishsharma2026@gmail.com?subject='+sub+'&body='+bod;
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+// FLOATING MUSIC NOTES
+const notes=['♩','♪','♫','♬','𝄞','𝄢'];
+const colors=['rgba(255,107,26,.3)','rgba(232,21,90,.25)','rgba(0,180,166,.25)','rgba(123,47,190,.2)','rgba(255,215,0,.35)'];
+const container=document.getElementById('particles');
+for(let i=0;i<16;i++){
+  const d=document.createElement('div');
+  d.className='note-particle';
+  d.textContent=notes[Math.floor(Math.random()*notes.length)];
+  d.style.left=Math.random()*100+'vw';
+  d.style.animationDuration=(10+Math.random()*12)+'s';
+  d.style.animationDelay=(-Math.random()*16)+'s';
+  d.style.fontSize=(1+Math.random()*1.4)+'rem';
+  d.style.color=colors[Math.floor(Math.random()*colors.length)];
+  container.appendChild(d);
+}
+</script>
+</body>
+</html>
